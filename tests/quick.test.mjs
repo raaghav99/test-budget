@@ -174,6 +174,7 @@ test('GitHub: only tracked files are sent, without the past and without other wo
   const r = spawnSync(process.execPath, ['r.mjs', '0'], { cwd: T, encoding: 'utf8' });
   assert.equal(r.status, 4, r.stderr); assert.match(r.stdout, /TEST_BUDGET_EXIT 0 4/);
 
+  assert.deepEqual(G.ownOutput(['noise', 'TEST_BUDGET_BEGIN', 'installing', 'TEST_BUDGET_BEGIN', 'a', 'b', 'TEST_BUDGET_EXIT 0 0', 'noise', 'TEST_BUDGET_BEGIN', 'npm error', 'TEST_BUDGET_SETUP_FAILED', 'noise']), [['a', 'b'], ['npm error']]);
   assert.equal(G.guessSetup(['package-lock.json', 'package.json', 'requirements.txt']), 'npm ci && python -m pip install -r requirements.txt');
   assert.equal(G.guessSetup(['go.mod']), '');
   put('test-budget.json', '{"github":{"minutesPerMonth":9999}}');

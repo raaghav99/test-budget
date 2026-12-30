@@ -1,0 +1,16 @@
+{
+  "laptop": { "cpuPercent": 50, "testsAtOnce": 2, "memoryFreeGB": 2 },
+  "github": { "minutesPerMonth": 2000 },
+  "clouds": [
+    {
+      "name": "My server",
+      "currency": "$",
+      "perMonth": 5,
+      "askAbove": 2,
+      "perRun": 0.05,
+      "command": "bash ~/server-over-ssh.sh"
+    }
+  ],
+  "block": ["docker build"],
+  "allow": ["npm run test:tiny"]
+}
