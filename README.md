@@ -74,13 +74,13 @@ Under $2 it starts by itself, from there Claude has to ask you, at $5 it ends. I
 - Every 2 seconds each test looks at the whole computer and takes an equal part of what is free under your limit.
 - No room for a minute, or too little memory: the test that started last is stopped, with everything it started. The others go on.
 
-Measured with a program that wants every thread, limit 40 %:
+Measured twice with a program that wants every thread, limit 40 %:
 
 | | Whole computer, average | Highest moment |
 |---|---|---|
-| Windows on GitHub, 2 threads | 49 % | 76 % |
-| Mac on GitHub, 5 threads | 40 % | 74 % |
-| Linux on GitHub, 2 threads | 40 % | 56 % |
+| Windows on GitHub, 2 threads | 42 to 49 % | 76 to 78 % |
+| Mac on GitHub, 5 threads | 40 to 47 % | 60 to 74 % |
+| Linux on GitHub, 2 threads | 40 to 45 % | 56 to 67 % |
 
 ## Good to know
 
